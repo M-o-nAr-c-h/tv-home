@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in M-o-nAr-c-h doesn't work as it should (1.0 is the final version and there may be no more updates, so a fix is not promised)
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: tv
+    attributes:
+      label: TV or box model
+      placeholder: e.g. Chromecast with Google TV, Nvidia Shield
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: e.g. Android 14 / Google TV
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: M-o-nAr-c-h version
+      description: Android Settings → Apps → M-o-nAr-c-h shows it.
+      placeholder: e.g. 1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: look
+    attributes:
+      label: Which look (theme)?
+      options: [Top Shelf, Glass, Dock, Minimal, Cinema, Sidebar, Big Tiles, Expressive+, Slate, Not sure]
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: "1. Press Home\n2. Hold OK on ...\n3. ..."
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log or screenshot (optional)
+      description: Remove anything personal first, such as your town, Wi-Fi name or IP addresses.

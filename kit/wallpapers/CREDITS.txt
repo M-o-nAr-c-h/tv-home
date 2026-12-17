@@ -1,0 +1,6 @@
+Wallpapers
+
+The 8 wallpapers were made for M-o-nAr-c-h with AI image generation (Higgsfield, GPT Image).
+They are covered by the same MIT licence as the rest of M-o-nAr-c-h (see LICENSE): use them as you like.
+
+If you add an image here that you didn't make yourself, list it below with its source and licence.

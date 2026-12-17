@@ -1,0 +1,3 @@
+# SHA-256 of the official M-o-nAr-c-h release (1.0, the final version), as published on the GitHub releases page.
+# setup.ps1 refuses an APK that isn't listed here (or on GitHub) with exactly this hash.
+99840187f62e63127e385f609aab223d3641fe7324971814e7da29ec2c65ab08  M-o-nAr-c-h-1.0.apk

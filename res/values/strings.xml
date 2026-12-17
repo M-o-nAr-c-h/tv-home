@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">M-o-nAr-c-h</string>
+    <string name="a11y_desc">Makes the Home button open M-o-nAr-c-h and replaces Google TV\'s home screen whenever it appears. Also shows M-o-nAr-c-h\'s own volume bar, Inputs screen and quick panel in place of the TV\'s for the volume, Input and Settings buttons, and keeps the screen black while the TV wakes until M-o-nAr-c-h is ready. Other keys pass straight through; nothing on screen is read or recorded.</string>
+</resources>

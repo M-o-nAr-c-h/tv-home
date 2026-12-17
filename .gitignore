@@ -1,0 +1,17 @@
+# build output and signing keys
+build/
+*.apk
+*.keystore
+*.jks
+signing.pass
+
+# personal settings and device backups
+config.json
+backups/
+saved/
+*.backup.zip
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db

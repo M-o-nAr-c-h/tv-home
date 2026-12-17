@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the ADB-only export of notes and to-dos exists only on Android 9 and 10, where they are private -->
+    <bool name="private_export">true</bool>
+</resources>

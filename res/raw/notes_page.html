@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>M-o-nAr-c-h on your phone</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>M-o-nAr-c-h on your phone</h1>
+
+  <section id="unlock-step">
+    <form id="unlock" aria-labelledby="unlock-title">
+      <h2 id="unlock-title">Connect</h2>
+      <div class="field">
+        <label for="code">Code shown on the TV</label>
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code"
+               pattern="\d{6}" maxlength="6" required autocorrect="off" autocapitalize="none" spellcheck="false"
+               enterkeyhint="go" aria-describedby="code-help">
+        <span id="code-help" class="hint">6 digits, from M-o-nAr-c-h settings &gt; Notes or To-do.</span>
+      </div>
+      <button type="submit">Connect</button>
+    </form>
+  </section>
+
+  <section id="notes-step" hidden>
+    <div class="tabs" role="tablist" aria-label="What to edit">
+      <button type="button" role="tab" id="tab-notes" aria-selected="true">Notes</button>
+      <button type="button" role="tab" id="tab-todo" aria-selected="false" tabindex="-1">To-do</button>
+      <button type="button" role="tab" id="tab-settings" aria-selected="false" tabindex="-1">Settings</button>
+      <button type="button" role="tab" id="tab-backup" aria-selected="false" tabindex="-1">Backup</button>
+    </div>
+
+    <div role="tabpanel" id="panel-notes" aria-labelledby="tab-notes">
+    <form id="note-form" aria-labelledby="note-title">
+      <h2 id="note-title">New note</h2>
+      <div class="field">
+        <label for="text">Note</label>
+        <textarea id="text" rows="3" maxlength="280" required aria-describedby="text-help"></textarea>
+        <span id="text-help" class="hint">Up to 280 characters.</span>
+      </div>
+      <div class="field">
+        <label for="from">From <span class="optional">(optional)</span></label>
+        <input id="from" type="text" maxlength="30" autocomplete="off" enterkeyhint="done">
+      </div>
+      <div class="actions">
+        <button type="submit" id="save">Add note</button>
+        <button type="button" id="cancel" class="quiet" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <h2 id="list-title">On the TV</h2>
+    <p id="empty" class="hint" hidden>No notes yet.</p>
+    <ul id="list" aria-labelledby="list-title"></ul>
+    </div>
+
+    <div role="tabpanel" id="panel-todo" aria-labelledby="tab-todo" hidden>
+    <form id="todo-form" aria-labelledby="todo-title">
+      <h2 id="todo-title">New item</h2>
+      <div class="field">
+        <label for="todo-text">To do</label>
+        <input id="todo-text" type="text" maxlength="120" required autocomplete="off" enterkeyhint="next"
+               aria-describedby="todo-help">
+        <span id="todo-help" class="hint">Up to 120 characters. Ticked items go at midnight.</span>
+      </div>
+      <div class="field">
+        <label for="todo-for">For <span class="optional">(optional)</span></label>
+        <input id="todo-for" type="text" maxlength="30" autocomplete="off" enterkeyhint="done">
+      </div>
+      <div class="actions">
+        <button type="submit" id="todo-save">Add item</button>
+        <button type="button" id="todo-cancel" class="quiet" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <h2 id="todo-list-title">On the TV</h2>
+    <p id="todo-empty" class="hint" hidden>Nothing to do yet.</p>
+    <ul id="todo-list" aria-labelledby="todo-list-title"></ul>
+    </div>
+
+    <div role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+    <form id="look-form" aria-labelledby="look-title">
+      <h2 id="look-title">Look</h2>
+      <fieldset class="looks" id="looks"><legend class="hint">Changes the TV straight away.</legend></fieldset>
+    </form>
+
+    <form id="town-form" aria-labelledby="town-title">
+      <h2 id="town-title">Weather</h2>
+      <div class="field">
+        <label for="city">Town</label>
+        <input id="city" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" aria-describedby="city-help">
+        <span id="city-help" class="hint">Empty means the TV works it out from its network.</span>
+      </div>
+      <div class="field">
+        <label for="units">Temperature</label>
+        <select id="units"><option value="celsius">Celsius</option><option value="fahrenheit">Fahrenheit</option></select>
+      </div>
+      <button type="submit" id="town-save">Save</button>
+    </form>
+
+    <form id="apps-form" aria-labelledby="apps-title">
+      <h2 id="apps-title">Apps</h2>
+      <p class="hint">Apps marked "First" come first on the home screen, in this order. Hidden apps stay in All apps.</p>
+      <ul id="apps-list" class="rows" aria-labelledby="apps-title"></ul>
+      <div class="actions sticky"><button type="submit" id="apps-save">Save apps</button></div>
+    </form>
+
+    <form id="inputs-form" aria-labelledby="inputs-title">
+      <h2 id="inputs-title">Inputs</h2>
+      <p class="hint">Leave a name empty to use the TV's own.</p>
+      <ul id="inputs-list" class="rows" aria-labelledby="inputs-title"></ul>
+      <div class="actions"><button type="submit" id="inputs-save">Save inputs</button></div>
+    </form>
+    </div>
+
+    <div role="tabpanel" id="panel-backup" aria-labelledby="tab-backup" hidden>
+    <form id="backup-form" aria-labelledby="backup-title">
+      <h2 id="backup-title">Save a backup</h2>
+      <p class="hint">One file with the TV's M-o-nAr-c-h settings (look, apps, inputs, town), notes and to-dos.
+        Photos and wallpapers aren't included, and push, remote-button and debugging settings stay as each TV has them.</p>
+      <button type="submit" id="backup-save">Save backup file</button>
+    </form>
+
+    <form id="restore-form" aria-labelledby="restore-title">
+      <h2 id="restore-title">Restore</h2>
+      <div class="field">
+        <label for="restore-file">Backup file</label>
+        <input id="restore-file" type="file" accept=".json,application/json" required aria-describedby="restore-help">
+        <span id="restore-help" class="hint">Replaces the settings, notes and to-dos on this TV, after a yes on the TV itself.
+          The TV keeps a copy of what it had first.</span>
+      </div>
+      <button type="submit" id="restore-go" class="danger">Restore&hellip;</button>
+    </form>
+    </div>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <dialog id="restore-confirm" aria-labelledby="restore-confirm-title">
+    <h1 id="restore-confirm-title">Replace what's on the TV?</h1>
+    <p id="restore-confirm-text"></p>
+    <form method="dialog" class="actions">
+      <button value="cancel" class="quiet" autofocus>Cancel</button>
+      <button value="restore" class="danger">Replace</button>
+    </form>
+  </dialog>
+</main>
+</body>
+</html>

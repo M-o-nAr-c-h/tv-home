@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 11 and newer: the files stay in the shared folder, which the kit reads directly -->
+    <bool name="private_export">false</bool>
+</resources>

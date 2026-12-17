@@ -1,0 +1,42 @@
+name: Release check
+
+# Checks each published release's APK (after it is published): signed only with the official key, its SHA-256
+# listed in kit/apk-sha256.txt at the release's tag and equal to the digest GitHub shows, the version in its name
+# and tag, and not debuggable. The script and its pinned key come from main, not from the release's tag, so a
+# release can't bring its own. Run it by hand for any release.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example v1.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Android SDK parts
+        shell: pwsh
+        run: |
+          $sm = Get-ChildItem "$env:ANDROID_HOME\cmdline-tools" -Recurse -Filter sdkmanager.bat | Select-Object -First 1 -ExpandProperty FullName
+          "y`ny`n" | & $sm "build-tools;34.0.0" | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "sdkmanager failed ($LASTEXITCODE)" }
+
+      - name: Check the release APK
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./tests/release-check.ps1 -Tag $env:TAG -Repo $env:GITHUB_REPOSITORY

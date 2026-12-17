@@ -1,0 +1,57 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: microsoft
+          java-version: '17'
+
+      - name: Android SDK parts
+        shell: pwsh
+        run: |
+          $sm = Get-ChildItem "$env:ANDROID_HOME\cmdline-tools" -Recurse -Filter sdkmanager.bat | Select-Object -First 1 -ExpandProperty FullName
+          "y`ny`ny`ny`n" | & $sm "build-tools;34.0.0" "platforms;android-34" | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "sdkmanager failed ($LASTEXITCODE)" }
+
+      # No signing key is kept in the repository, so build.ps1 makes a throwaway one here:
+      # this APK only proves the code builds; it is not the released app.
+      - name: Build
+        shell: pwsh
+        env:
+          MONARCH_KEY_PASS: ci-throwaway-key-not-for-release
+        run: ./build.ps1 -NewKey
+
+      # the APK itself: signed, and carrying the version in version.properties
+      - name: Check the APK
+        shell: pwsh
+        run: |
+          $bt = "$env:ANDROID_HOME\build-tools\34.0.0"
+          & "$bt\apksigner.bat" verify build\M-o-nAr-c-h.apk
+          if ($LASTEXITCODE -ne 0) { throw "apksigner verify failed" }
+          $badging = & "$bt\aapt2.exe" dump badging build\M-o-nAr-c-h.apk | Select-Object -First 1
+          $v = Get-Content version.properties -Raw
+          $code = [regex]::Match($v, '(?m)^code=(\d+)\s*$'); $name = [regex]::Match($v, '(?m)^name=([\d.]+)\s*$')
+          $want = "package: name='com.home.tvlauncher' versionCode='$($code.Groups[1].Value)' versionName='$($name.Groups[1].Value)'"
+          if (-not $code.Success -or -not $name.Success -or -not $badging.StartsWith($want)) { throw "APK says: $badging; version.properties wants: $want" }
+          "APK ok: $badging"
+
+      - name: Logic checks
+        shell: pwsh
+        run: ./tests/run-tests.ps1
+
+      # the kit's helpers, in Windows PowerShell 5.1 as the kit uses
+      - name: Kit checks
+        shell: powershell
+        run: ./tests/kit-tests.ps1
